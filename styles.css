@@ -1,2 +1,0 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-.phone-input{display:flex;gap:6px}.phone-input select{width:45%;min-width:120px;font-size:12px}.phone-input input{flex:1;min-width:0}.dark .phone-input select{background:var(--paper);color:var(--ink)}
