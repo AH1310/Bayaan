@@ -28,17 +28,12 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ -z "$SUPABASE_URL" ]]; then
-            echo "::error::SUPABASE_URL secret is missing"
+          if [[ -z "$SUPABASE_URL" || -z "$SUPABASE_KEY" ]]; then
+            echo "::error::Supabase secrets are missing"
             exit 1
           fi
 
-          if [[ -z "$SUPABASE_KEY" ]]; then
-            echo "::error::SUPABASE_ANON_KEY secret is missing"
-            exit 1
-          fi
-
-      - name: Send database activity
+      - name: Keep database active
         shell: bash
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -48,29 +43,29 @@ jobs:
 
           SUPABASE_URL="${SUPABASE_URL%/}"
 
-          echo "Sending keep-alive request to Supabase..."
-
           HTTP_CODE=$(curl \
             --silent \
             --show-error \
-            --output /tmp/supabase-response.json \
+            --output /tmp/response.json \
             --write-out "%{http_code}" \
-            --request GET \
+            --request POST \
             --retry 3 \
             --retry-delay 5 \
             --retry-all-errors \
             --connect-timeout 15 \
             --max-time 30 \
-            "$SUPABASE_URL/rest/v1/companies?select=id&limit=1" \
+            "$SUPABASE_URL/rest/v1/rpc/keep_alive" \
             --header "apikey: $SUPABASE_KEY" \
-            --header "Authorization: Bearer $SUPABASE_KEY" \
-            --header "Accept: application/json")
+            --header "Content-Type: application/json" \
+            --header "Accept: application/json" \
+            --data '{}')
 
           if [[ "$HTTP_CODE" -ge 200 && "$HTTP_CODE" -lt 300 ]]; then
-            echo "Supabase is responding successfully."
+            echo "BAYAN Supabase is responding."
             echo "HTTP status: $HTTP_CODE"
+            cat /tmp/response.json
           else
-            echo "::error::Supabase request failed with HTTP $HTTP_CODE"
-            cat /tmp/supabase-response.json
+            echo "::error::Supabase request failed: $HTTP_CODE"
+            cat /tmp/response.json
             exit 1
           fi
