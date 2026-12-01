@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#102f5d">
-  <meta name="description" content="بيان - منصة إدارة الشركات والموظفين والحضور والسلف والإجازات">
-  <title>بيان | إدارة شركتك بوضوح</title>
+  <meta name="description" content="بيان - منصة إدارة الشركات والموظفين في السعودية ومصر">
+  <title>بيان | إدارة شركتك بوضوح - السعودية ومصر</title>
   <link rel="icon" href="assets/logo.webp" type="image/webp">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
@@ -57,6 +57,13 @@
           </div>
           <form id="signupForm">
             <label>الاسم بالكامل<input name="name" required autocomplete="name" placeholder="الاسم كما يظهر في الحساب"></label>
+            <label>الدولة
+              <select name="country" id="countrySelect" required>
+                <option value="السعودية" selected>🇸🇦 السعودية</option>
+                <option value="مصر">🇪🇬 مصر</option>
+              </select>
+            </label>
+            <p class="tiny">اختر الدولة المطابقة لمقر الشركة، حتى يظهر مفتاح الاتصال ورقم الإقامة المناسبان.</p>
             <label>رقم الهاتف
               <div class="phone-row"><select name="dial" id="dialCode" aria-label="مفتاح الدولة"></select><input name="phone" type="tel" required placeholder="رقم الهاتف"></div>
             </label>
@@ -65,10 +72,13 @@
             <div id="ownerFields">
               <label>اسم الشركة<input name="company" placeholder="اسم الشركة أو المؤسسة"></label>
               <label>نوع النشاط
-                <select name="companyType">
+                <select name="companyType" id="companyType">
                   <option value="مقاولات وإنشاءات">مقاولات وإنشاءات</option><option value="تقنية وبرمجة">تقنية وبرمجة</option>
                   <option value="تجارة ومبيعات">تجارة ومبيعات</option><option value="خدمات">خدمات</option><option value="صناعة">صناعة</option><option value="أخرى">أخرى</option>
                 </select>
+              </label>
+              <label id="companyTypeOtherWrap" class="hidden">حدد نوع النشاط الآخر
+                <input name="companyTypeOther" id="companyTypeOther" placeholder="اكتب نوع النشاط">
               </label>
               <label>عنوان الشركة<input name="address" placeholder="المدينة والعنوان (اختياري)"></label>
               <label class="checkline"><input name="supervisors" type="checkbox"> لدي مشرفون ضمن هيكل الشركة</label>
@@ -76,6 +86,9 @@
             <div id="employeeFields" class="hidden">
               <label>كود الشركة<input name="joinCode" placeholder="أدخل كود الدعوة الذي أعطتك الشركة إياه"></label>
               <label>المسمى الوظيفي<input name="jobTitle" placeholder="مثال: محاسب، مهندس، فني"></label>
+              <label id="iqamaWrap" class="hidden">رقم الإقامة (للسعودية)
+                <input name="iqama" id="iqamaInput" inputmode="numeric" maxlength="20" placeholder="أدخل رقم الإقامة">
+              </label>
             </div>
             <button class="btn btn-primary full" type="submit">إنشاء الحساب</button>
             <p class="tiny">بإنشاء الحساب، أنت توافق على استخدام بياناتك لتشغيل خدمات بيان.</p>
@@ -108,12 +121,16 @@
         <button data-page="records">الحضور والسجلات</button>
         <button data-page="loans">السلف</button>
         <button data-page="tasks">المهام</button>
+        <button data-page="announcements">التعميمات</button>
+        <button data-page="organization">الفروع والأقسام</button>
         <button data-page="payroll">الرواتب</button>
         <button data-page="team">الفريق والمشرفون</button>
         <button data-page="profile">ملفي الشخصي</button>
         <button data-page="reports">التقارير</button>
         <button data-page="settings">إعدادات الشركة</button>
-        <button data-page="admin" id="adminNav" class="hidden">الإدارة</button>
+        <button data-page="contactGuide" id="contactGuideNav">طريقة التواصل مع الإدارة</button>
+        <a class="nav-link" href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">تواصل مع الإدارة</a>
+        <button data-page="admin" id="adminNav" class="hidden">لوحة الأدمن</button>
       </nav>
       <div id="pageContent"></div>
     </section>
@@ -121,9 +138,17 @@
 
   <footer class="footer">
     <div><b>بيان</b> — إدارة أوضح، وإنجاز أكبر.</div>
-    <div class="footer-links"><a href="#contact">تواصل مع الإدارة</a><a href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">الإدارة ومطور الموقع</a><span>© <span id="year"></span> بيان</span></div>
+    <div class="footer-links"><a href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">تواصل مع الإدارة</a><a href="#contact" id="footerContactGuide">طريقة التواصل مع الإدارة</a><span>© <span id="year"></span> بيان</span></div>
     <div id="contact" class="contact-line">للإدارة والدعم ومطور الموقع: <a href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">ah13-ar.com</a></div>
   </footer>
+  <div id="contactGuideModal" class="guide-modal hidden" role="dialog" aria-modal="true" aria-labelledby="contactGuideTitle">
+    <div class="guide-modal-card">
+      <button type="button" id="closeContactGuide" class="guide-close" aria-label="إغلاق">×</button>
+      <h2 id="contactGuideTitle">طريقة التواصل مع الإدارة</h2>
+      <ol><li>ادخل إلى موقع الإدارة <b>ah13-ar.com</b>.</li><li>انزل إلى أسفل الصفحة.</li><li>اختر تواصل واتساب.</li><li>تواصل مع الإدارة عبر واتساب.</li></ol>
+      <a class="btn btn-primary" href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">فتح موقع الإدارة</a>
+    </div>
+  </div>
   <div id="toast" class="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
