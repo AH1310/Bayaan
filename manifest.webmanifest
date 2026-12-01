@@ -1,0 +1,15 @@
+{
+  "name": "بيان - إدارة الشركات",
+  "short_name": "بيان",
+  "description": "منصة إدارة الشركات والموظفين",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#102f5d",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src":"assets/logo.webp","sizes":"512x512","type":"image/webp","purpose":"any"}
+  ]
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102f5d">
+  <meta name="description" content="بيان - منصة إدارة الشركات والموظفين والحضور والسلف والإجازات">
+  <title>بيان | إدارة شركتك بوضوح</title>
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="بيان">
+      <img src="assets/logo.webp" alt="شعار بيان"><span>بيان</span>
+    </a>
+    <div class="top-actions">
+      <button id="themeBtn" class="icon-btn" title="تبديل الوضع">☾</button>
+      <button id="logoutBtn" class="btn btn-outline hidden">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="authView" class="auth-layout">
+      <div class="hero">
+        <span class="eyebrow">منصة إدارة الأعمال</span>
+        <h1>كل تفاصيل شركتك،<br><em>في مكان واحد.</em></h1>
+        <p>إدارة الموظفين، الحضور، السلف، الإجازات، والطلبات — بنظام واضح لصاحب العمل وفريقه.</p>
+        <div class="hero-points">
+          <span>✓ إدارة فريقك</span><span>✓ متابعة يومية</span><span>✓ تقارير قابلة للتصدير</span>
+        </div>
+        <div class="hero-mark">BAYAAN <small>BUSINESS MANAGEMENT</small></div>
+      </div>
+
+      <div class="auth-card">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">تسجيل الدخول</button>
+          <button class="tab" data-tab="signup">إنشاء حساب</button>
+        </div>
+        <div id="loginPanel" class="panel">
+          <h2>مرحباً بعودتك</h2><p class="muted">سجّل الدخول إلى مساحة عملك.</p>
+          <form id="loginForm">
+            <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email" placeholder="name@company.com"></label>
+            <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+            <button class="btn btn-primary full" type="submit">دخول إلى بيان</button>
+          </form>
+          <button id="forgotBtn" class="text-btn">نسيت كلمة المرور؟</button>
+        </div>
+        <div id="signupPanel" class="panel hidden">
+          <h2>ابدأ باستخدام بيان</h2><p class="muted">اختر نوع الحساب المناسب لك.</p>
+          <div class="choice-grid">
+            <button class="choice selected" data-kind="owner"><b>🏢 صاحب عمل</b><small>أنشئ مساحة لشركتك وأدر فريقك</small></button>
+            <button class="choice" data-kind="employee"><b>👤 موظف</b><small>انضم إلى شركة باستخدام كود الدعوة</small></button>
+          </div>
+          <form id="signupForm">
+            <label>الاسم بالكامل<input name="name" required autocomplete="name" placeholder="الاسم كما يظهر في الحساب"></label>
+            <label>رقم الهاتف
+              <div class="phone-row"><select name="dial" id="dialCode" aria-label="مفتاح الدولة"></select><input name="phone" type="tel" required placeholder="رقم الهاتف"></div>
+            </label>
+            <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+            <label>كلمة المرور (8 أحرف على الأقل)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+            <div id="ownerFields">
+              <label>اسم الشركة<input name="company" placeholder="اسم الشركة أو المؤسسة"></label>
+              <label>نوع النشاط
+                <select name="companyType">
+                  <option value="مقاولات وإنشاءات">مقاولات وإنشاءات</option><option value="تقنية وبرمجة">تقنية وبرمجة</option>
+                  <option value="تجارة ومبيعات">تجارة ومبيعات</option><option value="خدمات">خدمات</option><option value="صناعة">صناعة</option><option value="أخرى">أخرى</option>
+                </select>
+              </label>
+              <label>عنوان الشركة<input name="address" placeholder="المدينة والعنوان (اختياري)"></label>
+              <label class="checkline"><input name="supervisors" type="checkbox"> لدي مشرفون ضمن هيكل الشركة</label>
+            </div>
+            <div id="employeeFields" class="hidden">
+              <label>كود الشركة<input name="joinCode" placeholder="أدخل كود الدعوة الذي أعطتك الشركة إياه"></label>
+              <label>المسمى الوظيفي<input name="jobTitle" placeholder="مثال: محاسب، مهندس، فني"></label>
+            </div>
+            <button class="btn btn-primary full" type="submit">إنشاء الحساب</button>
+            <p class="tiny">بإنشاء الحساب، أنت توافق على استخدام بياناتك لتشغيل خدمات بيان.</p>
+          </form>
+        </div>
+        <div id="verifyPanel" class="panel hidden">
+          <h2>تحقق من بريدك</h2><p class="muted">أدخل رمز التحقق المكوّن من 6 أرقام المرسل إلى بريدك الإلكتروني.</p>
+          <form id="verifyForm"><label>رمز التحقق<input name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" required placeholder="000000" class="otp"></label><button class="btn btn-primary full">تأكيد البريد</button></form>
+          <button id="resendBtn" class="text-btn">إعادة إرسال الرمز</button>
+        </div>
+        <div id="resetPanel" class="panel hidden">
+          <h2>استعادة كلمة المرور</h2><p class="muted">سنرسل رابط استعادة إلى بريدك.</p>
+          <form id="resetForm"><label>البريد الإلكتروني<input name="email" type="email" required></label><button class="btn btn-primary full">إرسال رابط الاستعادة</button></form>
+        </div>
+        <div id="authMessage" class="notice hidden" role="status"></div>
+      </div>
+    </section>
+
+    <section id="pendingView" class="status-view hidden">
+      <div class="status-icon">◷</div><span class="eyebrow">تم استلام طلبك</span><h1>حسابك قيد المراجعة</h1>
+      <p id="pendingText">سيتم مراجعة بيانات الحساب من إدارة بيان، وستتمكن من استخدام مساحة العمل بعد التفعيل.</p>
+      <div class="steps"><span class="done">1. إنشاء الحساب</span><span class="done">2. إرسال الطلب</span><span>3. تفعيل الحساب</span></div>
+      <button class="btn btn-outline" id="pendingRefresh">تحديث الحالة</button>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="welcome-row"><div><span class="eyebrow" id="roleLabel">مساحة العمل</span><h1 id="welcomeTitle">أهلاً بك</h1><p class="muted" id="companySubtitle"></p></div><div id="companyLogo" class="company-logo">ب</div></div>
+      <nav class="nav-pills" id="mainNav">
+        <button class="active" data-page="overview">نظرة عامة</button>
+        <button data-page="records">الحضور والسجلات</button>
+        <button data-page="loans">السلف</button>
+        <button data-page="tasks">المهام</button>
+        <button data-page="payroll">الرواتب</button>
+        <button data-page="team">الفريق والمشرفون</button>
+        <button data-page="profile">ملفي الشخصي</button>
+        <button data-page="reports">التقارير</button>
+        <button data-page="settings">إعدادات الشركة</button>
+        <button data-page="admin" id="adminNav" class="hidden">الإدارة</button>
+      </nav>
+      <div id="pageContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><b>بيان</b> — إدارة أوضح، وإنجاز أكبر.</div>
+    <div class="footer-links"><a href="#contact">تواصل مع الإدارة</a><a href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">الإدارة ومطور الموقع</a><span>© <span id="year"></span> بيان</span></div>
+    <div id="contact" class="contact-line">للإدارة والدعم ومطور الموقع: <a href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">ah13-ar.com</a></div>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
