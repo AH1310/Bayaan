@@ -4,12 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#102f5d">
-  <meta name="description" content="بيان - منصة إدارة الشركات والموظفين في السعودية ومصر">
-  <title>بيان | إدارة شركتك بوضوح - السعودية ومصر</title>
+  <meta name="description" content="بيان - منصة إدارة الشركات والموظفين والحضور والسلف والإجازات">
+  <title>بيان | إدارة شركتك بوضوح</title>
   <link rel="icon" href="assets/logo.webp" type="image/webp">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#102f5d;--blue:#174b83;--gold:#d6ad5e;--green:#087c65;--bg:#f5f7fb;--card:#fff;--text:#14243a;--muted:#718096;--line:#e5eaf1;--shadow:0 18px 55px #142c4d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',Tahoma,sans-serif;min-height:100vh}body.dark{--bg:#0c1421;--card:#152235;--text:#edf3fb;--muted:#a4b2c5;--line:#293b52;--shadow:0 18px 55px #0004}.ambient{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 12%,#d9e8f755,transparent 28%),radial-gradient(circle at 90% 30%,#e9d7ae33,transparent 25%);z-index:-1}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-size:28px;font-weight:900}.dark .brand{color:#eaf2ff}.brand img{width:54px;height:54px;object-fit:contain}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:9px 13px;cursor:pointer;font-weight:800}.shell{max-width:1200px;margin:0 auto;padding:44px 24px 80px;min-height:calc(100vh - 170px)}
+.auth-layout{display:grid;grid-template-columns:1fr minmax(370px,480px);gap:7vw;align-items:center;min-height:650px}.hero{padding:35px 0}.eyebrow{color:var(--green);font-size:13px;font-weight:800;letter-spacing:.4px}.hero h1,.status-view h1,.welcome-row h1{font-size:clamp(34px,5vw,58px);line-height:1.35;margin:12px 0;color:var(--navy);font-weight:900}.dark .hero h1,.dark .status-view h1,.dark .welcome-row h1{color:#f1f6ff}.hero h1 em{font-style:normal;color:var(--green)}.hero p{font-size:17px;line-height:2;color:var(--muted);max-width:570px}.hero-points{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}.hero-points span{padding:9px 14px;border:1px solid var(--line);border-radius:30px;background:var(--card);font-size:13px;font-weight:700}.hero-mark{margin-top:65px;color:#b6c3d4;font-size:23px;font-weight:900;letter-spacing:4px}.hero-mark small{display:block;font-size:9px;letter-spacing:3px}
+.auth-card,.card,.status-view{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.auth-card{padding:28px;max-height:calc(100vh - 125px);overflow:auto}.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);padding:5px;border-radius:14px;gap:5px}.tab{border:0;background:transparent;padding:11px;border-radius:11px;font-family:inherit;color:var(--muted);font-weight:800;cursor:pointer}.tab.active{background:var(--card);color:var(--navy);box-shadow:0 3px 12px #132c4b12}.dark .tab.active{color:white}.panel{padding-top:22px}.panel h2{margin:0;font-size:23px}.muted{color:var(--muted);margin:4px 0 18px;font-size:14px}form{display:grid;gap:13px}label{font-size:13px;font-weight:800;display:grid;gap:6px}input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px 13px;min-width:0;width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:#4b8cc4;box-shadow:0 0 0 3px #4b8cc41c}.phone-row{display:grid;grid-template-columns:125px 1fr;gap:8px}.checkline{display:flex;align-items:center;gap:9px}.checkline input{width:auto}.btn{font:inherit;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;transition:.2s}.btn-primary{background:linear-gradient(110deg,var(--navy),#1c568b);color:white;box-shadow:0 8px 20px #102f5d24}.btn-primary:hover{transform:translateY(-1px)}.btn-outline{background:var(--card);border:1px solid var(--line);color:var(--text)}.full{width:100%;margin-top:6px}.text-btn{border:0;background:none;color:var(--green);font:inherit;font-size:13px;font-weight:800;cursor:pointer;margin-top:13px}.tiny{font-size:11px;color:var(--muted);margin:0}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}.choice{border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:13px;text-align:right;cursor:pointer;color:var(--text);font-family:inherit}.choice.selected{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.choice b,.choice small{display:block}.choice small{color:var(--muted);font-size:10px;margin-top:4px}.otp{text-align:center;letter-spacing:12px;font-size:25px;font-weight:900;direction:ltr}.notice{padding:11px 13px;border-radius:11px;background:#e9f6f1;color:#12684f;font-size:13px;margin-top:14px}.notice.error{background:#fff0ef;color:#a53b31}.hidden{display:none!important}
+.status-view{max-width:680px;margin:55px auto;text-align:center;padding:55px 30px}.status-icon{font-size:50px;color:var(--gold)}.status-view h1{font-size:34px}.status-view p{color:var(--muted);line-height:2}.steps{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px}.steps span{font-size:12px;padding:8px 12px;border-radius:30px;background:var(--bg);color:var(--muted)}.steps .done{color:var(--green);background:#e8f5ef}
+.welcome-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.welcome-row h1{font-size:34px;margin:3px 0}.company-logo{width:65px;height:65px;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--green));color:white;display:grid;place-items:center;font-size:26px;font-weight:900;overflow:hidden}.company-logo img{width:100%;height:100%;object-fit:cover}.nav-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.nav-pills button{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 15px;border-radius:30px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.nav-pills button.active{background:var(--navy);color:white;border-color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{padding:20px;margin-bottom:15px}.stat-label{color:var(--muted);font-size:12px;font-weight:700}.stat-value{font-size:30px;font-weight:900;color:var(--navy);margin-top:5px}.dark .stat-value{color:#f1f6ff}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-head h2,.card h2{font-size:19px;margin:0 0 10px}.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:800;background:var(--bg)}td .btn{padding:6px 10px;font-size:11px;margin:2px}.badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#fff3db;color:#946515;font-size:11px;font-weight:800}.badge.good{background:#e7f5ed;color:#16734f}.badge.bad{background:#ffedeb;color:#a53c32}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.inline-form{display:flex;gap:8px;flex-wrap:wrap}.inline-form input,.inline-form select{flex:1;min-width:140px}.toast{position:fixed;bottom:22px;left:22px;background:#142d4b;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:none}.footer{border-top:1px solid var(--line);padding:24px 6vw;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer b{color:var(--navy)}.footer-links{display:flex;gap:18px}.footer a{color:var(--green);text-decoration:none;font-weight:800}.contact-line{width:100%;font-size:11px}
+@media(max-width:850px){.auth-layout{grid-template-columns:1fr;gap:15px}.hero{padding:10px 0}.hero-mark{display:none}.hero h1{font-size:38px}.auth-card{max-height:none}.grid{grid-template-columns:repeat(2,1fr)}.shell{padding:25px 15px 55px}.topbar{padding:0 16px}.field-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.brand{font-size:23px}.brand img{width:45px;height:45px}.hero p{font-size:14px}.auth-card{padding:19px}.choice-grid{grid-template-columns:1fr}.grid{gap:8px}.card{padding:14px}.stat-value{font-size:25px}.welcome-row h1{font-size:27px}.footer{padding:20px}.phone-row{grid-template-columns:105px 1fr}}
+
+.avatar-mini{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}.profile-photo-wrap{display:flex;justify-content:center;margin:15px}.profile-photo{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid var(--line)}.profile-photo.placeholder{display:grid;place-items:center;background:var(--bg);font-size:38px;font-weight:900;color:var(--green)}.nav-pills{position:relative}.nav-pills button{white-space:nowrap}
+
+.nav-pills.admin-only button{display:none}.nav-pills.admin-only #adminNav{display:inline-flex}
+
+
+/* ---- additions ---- */
+.hint{font-size:12px;color:var(--muted);font-weight:600}
+.country-pills{display:flex;gap:9px;flex-wrap:wrap}
+.country-pills .choice{flex:1;min-width:140px}
+.guide-steps{counter-reset:s;display:grid;gap:10px;padding:0;list-style:none}
+.guide-steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative;line-height:1.9}
+.guide-steps li::before{content:counter(s);position:absolute;right:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.guide-steps li:last-child::before{background:var(--green)}
+.ann{border-right:4px solid var(--gold);padding:12px 14px;background:var(--bg);border-radius:12px;margin-bottom:10px}
+.ann h3{margin:0 0 4px;font-size:16px}
+.ann p{margin:0;color:var(--muted);font-size:14px;line-height:1.8;white-space:pre-wrap}
+.ann small{color:var(--muted);font-size:11px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.danger-btn{color:#a53b31}
+.search-input{max-width:340px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:850px){.two-col{grid-template-columns:1fr}}
+.money{font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}
+.sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sub-tabs button{border:1px solid var(--line);background:var(--bg);color:var(--muted);padding:7px 13px;border-radius:20px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.sub-tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.modal-back{position:fixed;inset:0;background:#0a1a2e88;display:grid;place-items:center;z-index:30;padding:16px}
+.modal{background:var(--card);border-radius:20px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto;border:1px solid var(--line)}
+.bl-wrap{overflow-x:hidden}
+  </style>
 </head>
 <body>
   <div class="ambient"></div>
@@ -40,6 +82,7 @@
           <button class="tab active" data-tab="login">تسجيل الدخول</button>
           <button class="tab" data-tab="signup">إنشاء حساب</button>
         </div>
+
         <div id="loginPanel" class="panel">
           <h2>مرحباً بعودتك</h2><p class="muted">سجّل الدخول إلى مساحة عملك.</p>
           <form id="loginForm">
@@ -47,58 +90,65 @@
             <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
             <button class="btn btn-primary full" type="submit">دخول إلى بيان</button>
           </form>
-          <button id="forgotBtn" class="text-btn">نسيت كلمة المرور؟</button>
+          <button id="forgotBtn" class="text-btn" type="button">نسيت كلمة المرور؟</button>
         </div>
+
         <div id="signupPanel" class="panel hidden">
-          <h2>ابدأ باستخدام بيان</h2><p class="muted">اختر نوع الحساب المناسب لك.</p>
+          <h2>ابدأ باستخدام بيان</h2><p class="muted">اختر نوع الحساب والدولة.</p>
           <div class="choice-grid">
-            <button class="choice selected" data-kind="owner"><b>🏢 صاحب عمل</b><small>أنشئ مساحة لشركتك وأدر فريقك</small></button>
-            <button class="choice" data-kind="employee"><b>👤 موظف</b><small>انضم إلى شركة باستخدام كود الدعوة</small></button>
+            <button type="button" class="choice selected" data-kind="owner"><b>🏢 صاحب عمل</b><small>أنشئ مساحة لشركتك وأدر فريقك</small></button>
+            <button type="button" class="choice" data-kind="employee"><b>👤 موظف</b><small>انضم إلى شركة باستخدام كود الدعوة</small></button>
           </div>
           <form id="signupForm">
-            <label>الاسم بالكامل<input name="name" required autocomplete="name" placeholder="الاسم كما يظهر في الحساب"></label>
-            <label>الدولة
-              <select name="country" id="countrySelect" required>
-                <option value="السعودية" selected>🇸🇦 السعودية</option>
-                <option value="مصر">🇪🇬 مصر</option>
-              </select>
-            </label>
-            <p class="tiny">اختر الدولة المطابقة لمقر الشركة، حتى يظهر مفتاح الاتصال ورقم الإقامة المناسبان.</p>
+            <div class="country-pills" role="radiogroup" aria-label="الدولة">
+              <button type="button" class="choice selected" data-country="SA"><b>🇸🇦 السعودية</b><small>العملة: ريال سعودي (SAR) — يطلب رقم الإقامة</small></button>
+              <button type="button" class="choice" data-country="EG"><b>🇪🇬 مصر</b><small>العملة: جنيه مصري (EGP)</small></button>
+            </div>
+            <input type="hidden" name="country" value="SA">
+            <label>الاسم بالكامل<input name="name" required autocomplete="name" maxlength="120" placeholder="الاسم كما يظهر في الحساب"></label>
             <label>رقم الهاتف
-              <div class="phone-row"><select name="dial" id="dialCode" aria-label="مفتاح الدولة"></select><input name="phone" type="tel" required placeholder="رقم الهاتف"></div>
+              <div class="phone-row"><select name="dial" id="dialCode" aria-label="مفتاح الدولة"></select><input name="phone" type="tel" required inputmode="tel" placeholder="5XXXXXXXX" maxlength="15"></div>
             </label>
             <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
             <label>كلمة المرور (8 أحرف على الأقل)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+
             <div id="ownerFields">
-              <label>اسم الشركة<input name="company" placeholder="اسم الشركة أو المؤسسة"></label>
+              <label>اسم الشركة<input name="company" maxlength="160" placeholder="اسم الشركة أو المؤسسة"></label>
               <label>نوع النشاط
                 <select name="companyType" id="companyType">
-                  <option value="مقاولات وإنشاءات">مقاولات وإنشاءات</option><option value="تقنية وبرمجة">تقنية وبرمجة</option>
-                  <option value="تجارة ومبيعات">تجارة ومبيعات</option><option value="خدمات">خدمات</option><option value="صناعة">صناعة</option><option value="أخرى">أخرى</option>
+                  <option value="مقاولات وإنشاءات">مقاولات وإنشاءات</option>
+                  <option value="تقنية وبرمجة">تقنية وبرمجة</option>
+                  <option value="تجارة ومبيعات">تجارة ومبيعات</option>
+                  <option value="خدمات">خدمات</option>
+                  <option value="صناعة">صناعة</option>
+                  <option value="أخرى">أخرى</option>
                 </select>
               </label>
-              <label id="companyTypeOtherWrap" class="hidden">حدد نوع النشاط الآخر
-                <input name="companyTypeOther" id="companyTypeOther" placeholder="اكتب نوع النشاط">
-              </label>
-              <label>عنوان الشركة<input name="address" placeholder="المدينة والعنوان (اختياري)"></label>
+              <label class="hidden" id="companyTypeOtherWrap">تفاصيل نوع النشاط<input name="companyTypeOther" maxlength="120" placeholder="اكتب نوع النشاط"></label>
+              <label>عنوان الشركة<input name="address" maxlength="200" placeholder="المدينة والعنوان (اختياري)"></label>
               <label class="checkline"><input name="supervisors" type="checkbox"> لدي مشرفون ضمن هيكل الشركة</label>
             </div>
+
             <div id="employeeFields" class="hidden">
-              <label>كود الشركة<input name="joinCode" placeholder="أدخل كود الدعوة الذي أعطتك الشركة إياه"></label>
-              <label>المسمى الوظيفي<input name="jobTitle" placeholder="مثال: محاسب، مهندس، فني"></label>
-              <label id="iqamaWrap" class="hidden">رقم الإقامة (للسعودية)
-                <input name="iqama" id="iqamaInput" inputmode="numeric" maxlength="20" placeholder="أدخل رقم الإقامة">
-              </label>
+              <label>كود الشركة<input name="joinCode" maxlength="20" placeholder="كود الدعوة الذي أعطتك إياه الشركة"></label>
+              <label>المسمى الوظيفي<input name="jobTitle" maxlength="100" placeholder="مثال: محاسب، مهندس، فني"></label>
+              <label id="residencyWrap">رقم الإقامة<input name="residency" maxlength="20" inputmode="numeric" placeholder="مطلوب للسعودية فقط"><span class="hint">يُطلب لمواطني الدول الأخرى المقيمين في السعودية فقط، ويجب أن تطابق دولة حسابك دولة الشركة.</span></label>
             </div>
+
             <button class="btn btn-primary full" type="submit">إنشاء الحساب</button>
             <p class="tiny">بإنشاء الحساب، أنت توافق على استخدام بياناتك لتشغيل خدمات بيان.</p>
           </form>
         </div>
+
         <div id="verifyPanel" class="panel hidden">
           <h2>تحقق من بريدك</h2><p class="muted">أدخل رمز التحقق المكوّن من 6 أرقام المرسل إلى بريدك الإلكتروني.</p>
-          <form id="verifyForm"><label>رمز التحقق<input name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" required placeholder="000000" class="otp"></label><button class="btn btn-primary full">تأكيد البريد</button></form>
-          <button id="resendBtn" class="text-btn">إعادة إرسال الرمز</button>
+          <form id="verifyForm">
+            <label>رمز التحقق<input name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" required placeholder="000000" class="otp"></label>
+            <button class="btn btn-primary full">تأكيد البريد</button>
+          </form>
+          <button id="resendBtn" class="text-btn" type="button">إعادة إرسال الرمز</button>
         </div>
+
         <div id="resetPanel" class="panel hidden">
           <h2>استعادة كلمة المرور</h2><p class="muted">سنرسل رابط استعادة إلى بريدك.</p>
           <form id="resetForm"><label>البريد الإلكتروني<input name="email" type="email" required></label><button class="btn btn-primary full">إرسال رابط الاستعادة</button></form>
@@ -115,22 +165,24 @@
     </section>
 
     <section id="appView" class="hidden">
-      <div class="welcome-row"><div><span class="eyebrow" id="roleLabel">مساحة العمل</span><h1 id="welcomeTitle">أهلاً بك</h1><p class="muted" id="companySubtitle"></p></div><div id="companyLogo" class="company-logo">ب</div></div>
+      <div class="welcome-row">
+        <div><span class="eyebrow" id="roleLabel">مساحة العمل</span><h1 id="welcomeTitle">أهلاً بك</h1><p class="muted" id="companySubtitle"></p></div>
+        <div id="companyLogo" class="company-logo">ب</div>
+      </div>
       <nav class="nav-pills" id="mainNav">
         <button class="active" data-page="overview">نظرة عامة</button>
         <button data-page="records">الحضور والسجلات</button>
         <button data-page="loans">السلف</button>
         <button data-page="tasks">المهام</button>
-        <button data-page="announcements">التعميمات</button>
-        <button data-page="organization">الفروع والأقسام</button>
+        <button data-page="announcements">الإعلانات</button>
         <button data-page="payroll">الرواتب</button>
-        <button data-page="team">الفريق والمشرفون</button>
+        <button data-page="team" data-mgr>الفريق والطلبات</button>
+        <button data-page="structure" data-mgr>الفروع والأقسام</button>
+        <button data-page="reports" data-mgr>التقارير</button>
         <button data-page="profile">ملفي الشخصي</button>
-        <button data-page="reports">التقارير</button>
-        <button data-page="settings">إعدادات الشركة</button>
-        <button data-page="contactGuide" id="contactGuideNav">طريقة التواصل مع الإدارة</button>
-        <a class="nav-link" href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">تواصل مع الإدارة</a>
-        <button data-page="admin" id="adminNav" class="hidden">لوحة الأدمن</button>
+        <button data-page="settings" data-owner>إعدادات الشركة</button>
+        <button data-page="contact">تواصل مع الإدارة</button>
+        <button data-page="admin" id="adminNav" class="hidden">لوحة الإدارة</button>
       </nav>
       <div id="pageContent"></div>
     </section>
@@ -138,18 +190,1002 @@
 
   <footer class="footer">
     <div><b>بيان</b> — إدارة أوضح، وإنجاز أكبر.</div>
-    <div class="footer-links"><a href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">تواصل مع الإدارة</a><a href="#contact" id="footerContactGuide">طريقة التواصل مع الإدارة</a><span>© <span id="year"></span> بيان</span></div>
-    <div id="contact" class="contact-line">للإدارة والدعم ومطور الموقع: <a href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">ah13-ar.com</a></div>
-  </footer>
-  <div id="contactGuideModal" class="guide-modal hidden" role="dialog" aria-modal="true" aria-labelledby="contactGuideTitle">
-    <div class="guide-modal-card">
-      <button type="button" id="closeContactGuide" class="guide-close" aria-label="إغلاق">×</button>
-      <h2 id="contactGuideTitle">طريقة التواصل مع الإدارة</h2>
-      <ol><li>ادخل إلى موقع الإدارة <b>ah13-ar.com</b>.</li><li>انزل إلى أسفل الصفحة.</li><li>اختر تواصل واتساب.</li><li>تواصل مع الإدارة عبر واتساب.</li></ol>
-      <a class="btn btn-primary" href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">فتح موقع الإدارة</a>
+    <div class="footer-links">
+      <a href="#" data-page-link="contact">طريقة التواصل مع الإدارة</a>
+      <a href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">تواصل مع الإدارة</a>
+      <span>© <span id="year"></span> بيان</span>
     </div>
-  </div>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
+    <div class="contact-line">للإدارة والدعم ومطور الموقع: <a href="https://ah13-ar.com/" target="_blank" rel="noopener noreferrer">ah13-ar.com</a></div>
+  </footer>
+  <div id="modalHost"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+  "use strict";
+  // Supabase settings (unchanged from the original project).
+  const SUPABASE_URL = "https://flucbiwdioqtjhpwrfuc.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_1UGIDZ4VVLpffZ-Yebi1Aw_F8DJQImY";
+  const CONTACT_URL = "https://ah13-ar.com/";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  // Only Saudi Arabia and Egypt are supported.
+  const COUNTRIES = {
+    SA: { dial: "+966", cur: "SAR", label: "ر.س", name: "السعودية" },
+    EG: { dial: "+20", cur: "EGP", label: "ج.م", name: "مصر" }
+  };
+  const ROLE_LABEL = { owner: "صاحب الشركة", supervisor: "مشرف", employee: "موظف", admin: "مدير المنصة", pending: "بانتظار الانضمام", owner_pending: "صاحب شركة بانتظار التفعيل", employee_pending: "موظف بانتظار القبول" };
+  const STATUS = { pending: "قيد المراجعة", approved: "مفعّل", rejected: "مرفوض", in_progress: "قيد التنفيذ", completed: "مكتملة", paid: "تم السداد", draft: "مسودة" };
+  const GOOD = new Set(["approved", "completed", "paid"]);
+  const TYPES = [["attendance", "حضور"], ["absence", "غياب"], ["leave", "إجازة"], ["advance", "سلفة"], ["note", "ملاحظة"]];
+  const TYPE_LABEL = Object.fromEntries(TYPES);
+  const PRIORITY_LABEL = { normal: "عادية", high: "عالية", urgent: "عاجلة" };
+  const TASK_LABEL = { pending: "جديدة", in_progress: "قيد التنفيذ", completed: "مكتملة" };
+  const LOAN_LABEL = { pending: "قيد المراجعة", approved: "موافق عليها", rejected: "مرفوضة", paid: "تم السداد" };
+
+  let user = null, profile = null, company = null, employeesCache = [];
+  let signupKind = "owner", signupCountry = "SA", pendingEmail = "", busy = false;
+
+  const isManager = () => ["owner", "supervisor"].includes(profile?.role);
+  const isOwner = () => profile?.role === "owner";
+  const isAdmin = () => profile?.role === "admin";
+  const curOf = () => COUNTRIES[company?.country || profile?.country || "SA"];
+
+  // ---------- helpers ----------
+  const ERR_RULES = [
+    [/Email not confirmed/i, "البريد الإلكتروني لم يتم تأكيده بعد. أدخل رمز التحقق المرسل إليك أو أعد الإرسال."],
+    [/Invalid login credentials/i, "البريد الإلكتروني أو كلمة المرور غير صحيحة."],
+    [/already registered|already been registered|already exists|duplicate key/i, "هذا البيان مسجل بالفعل."],
+    [/rate limit|too many|over_email_send_rate/i, "عدد المحاولات كبير. انتظر دقائق ثم حاول مجدداً."],
+    [/row-level security|permission denied|غير مصرح/i, "لا تملك صلاحية تنفيذ هذا الإجراء."],
+    [/does not exist|schema cache/i, "قاعدة البيانات غير محدّثة. نفّذ ملف bayaan-migration-fix.sql في Supabase SQL Editor."]
+  ];
+  function friendly(e) {
+    const m = typeof e === "string" ? e : (e?.message || "");
+    const hit = ERR_RULES.find(([re]) => re.test(m));
+    return hit ? hit[1] : (m || "حدث خطأ غير متوقع. حاول مرة أخرى.");
+  }
+  function fail(e) { console.error(e); toast(friendly(e), true); }
+  function toast(msg, isError = false) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.style.background = isError ? "#8a2b22" : "";
+    t.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => t.classList.remove("show"), 3800);
+  }
+  function notice(msg, isError = false) {
+    const el = $("#authMessage");
+    el.textContent = msg;
+    el.classList.remove("hidden", "error");
+    if (isError) el.classList.add("error");
+  }
+  function money(n) {
+    const c = curOf();
+    return `<span class="money">${Number(n || 0).toLocaleString("ar-EG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${c.label}</span>`;
+  }
+  function fmtDate(d) {
+    if (!d) return "—";
+    const dt = /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + "T00:00:00") : new Date(d);
+    return dt.toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" });
+  }
+  function badge(s, label) {
+    return `<span class="badge ${GOOD.has(s) ? "good" : s === "rejected" ? "bad" : ""}">${esc(label || STATUS[s] || s || "—")}</span>`;
+  }
+  function empty(s) { return `<div class="empty">${esc(s)}</div>`; }
+  function downloadCSV(filename, rows) {
+    const csv = "﻿" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  async function deleteRow(table, id, after) {
+    if (!confirm("هل تريد حذف هذا العنصر نهائياً؟")) return;
+    const { error } = await sb.from(table).delete().eq("id", id);
+    if (error) return fail(error);
+    toast("تم الحذف");
+    after();
+  }
+  function readSaved() { try { return JSON.parse(sessionStorage.getItem("bayaan-signup") || "{}"); } catch (e) { return {}; } }
+
+  // ---------- views & theme ----------
+  function setView(view) {
+    ["authView", "pendingView", "appView"].forEach(id => $("#" + id).classList.toggle("hidden", id !== view));
+    $("#logoutBtn").classList.toggle("hidden", view === "authView");
+  }
+  function showAuthPanel(name) {
+    ["login", "signup", "verify", "reset"].forEach(n => $("#" + n + "Panel").classList.toggle("hidden", n !== name));
+    $("#authMessage").classList.add("hidden");
+    $$(".tab").forEach(b => b.classList.toggle("active", name === "signup" ? b.dataset.tab === "signup" : b.dataset.tab === "login"));
+  }
+  function applyTheme(dark) {
+    document.body.classList.toggle("dark", dark);
+    try { localStorage.setItem("bayaan-theme", dark ? "dark" : "light"); } catch (e) { /* private mode */ }
+  }
+  $("#themeBtn").onclick = () => applyTheme(!document.body.classList.contains("dark"));
+  try { applyTheme(localStorage.getItem("bayaan-theme") === "dark"); } catch (e) { /* ignore */ }
+
+  // ---------- signup ----------
+  function refreshSignupFields() {
+    const owner = signupKind === "owner", emp = signupKind === "employee";
+    $("#ownerFields").classList.toggle("hidden", !owner);
+    $("#employeeFields").classList.toggle("hidden", !emp);
+    $("#residencyWrap").classList.toggle("hidden", !(emp && signupCountry === "SA"));
+    $("#companyTypeOtherWrap").classList.toggle("hidden", $("#companyType").value !== "أخرى");
+  }
+  function setSignupCountry(cc) {
+    signupCountry = cc;
+    $("#signupForm [name=country]").value = cc;
+    $$("[data-country]").forEach(b => b.classList.toggle("selected", b.dataset.country === cc));
+    $("#dialCode").innerHTML = `<option value="${COUNTRIES[cc].dial}">${COUNTRIES[cc].dial}</option>`;
+    refreshSignupFields();
+  }
+  $$(".tab").forEach(b => b.addEventListener("click", () => showAuthPanel(b.dataset.tab === "signup" ? "signup" : "login")));
+  $$(".choice[data-kind]").forEach(b => b.addEventListener("click", () => {
+    signupKind = b.dataset.kind;
+    $$(".choice[data-kind]").forEach(x => x.classList.toggle("selected", x === b));
+    refreshSignupFields();
+  }));
+  $$("[data-country]").forEach(b => b.addEventListener("click", () => setSignupCountry(b.dataset.country)));
+  $("#companyType").addEventListener("change", refreshSignupFields);
+  setSignupCountry("SA");
+
+  $("#forgotBtn").onclick = () => showAuthPanel("reset");
+  $("#resetForm").onsubmit = async e => {
+    e.preventDefault();
+    const email = String(new FormData(e.target).get("email")).trim();
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    if (error) return notice(friendly(error), true);
+    notice("تم إرسال رابط استعادة كلمة المرور إلى بريدك.");
+  };
+
+  $("#signupForm").onsubmit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const cc = signupCountry;
+    const name = String(f.get("name") || "").trim();
+    const phoneDigits = String(f.get("phone") || "").replace(/[\s-]/g, "").replace(/^0+/, "");
+    const email = String(f.get("email") || "").trim().toLowerCase();
+    if (name.length < 3) return notice("اكتب الاسم الكامل.", true);
+    if (!/^\d{7,13}$/.test(phoneDigits)) return notice("رقم الهاتف غير صحيح (أرقام فقط).", true);
+    const data = {
+      kind: signupKind, country: cc, name, email,
+      phone: COUNTRIES[cc].dial + phoneDigits,
+      company: String(f.get("company") || "").trim(),
+      companyType: String(f.get("companyType") || ""),
+      companyTypeOther: String(f.get("companyTypeOther") || "").trim(),
+      address: String(f.get("address") || "").trim(),
+      supervisors: f.get("supervisors") === "on",
+      joinCode: String(f.get("joinCode") || "").trim().toUpperCase(),
+      jobTitle: String(f.get("jobTitle") || "").trim(),
+      residency: String(f.get("residency") || "").replace(/\s/g, "")
+    };
+    if (data.kind === "owner") {
+      if (!data.company) return notice("اكتب اسم الشركة.", true);
+      if (data.companyType === "أخرى" && !data.companyTypeOther) return notice("اكتب تفاصيل نوع النشاط.", true);
+    } else {
+      if (!data.joinCode) return notice("أدخل كود الشركة.", true);
+      if (cc === "SA" && !/^\d{5,20}$/.test(data.residency)) return notice("أدخل رقم الإقامة للسعودية (أرقام فقط).", true);
+    }
+    const btn = e.target.querySelector("button[type=submit]");
+    btn.disabled = true; busy = true;
+    try {
+      const { data: res, error } = await sb.auth.signUp({
+        email, password: String(f.get("password")),
+        options: { data: { full_name: name, phone: data.phone, country: cc } }
+      });
+      if (error) return notice(friendly(error), true);
+      pendingEmail = email;
+      sessionStorage.setItem("bayaan-signup", JSON.stringify(data));
+      if (res.session) { user = res.user; await finishSignup(); return; }
+      showAuthPanel("verify");
+      notice("أرسلنا رمز التحقق إلى بريدك الإلكتروني.");
+    } catch (err) {
+      fail(err);
+    } finally {
+      busy = false; btn.disabled = false;
+    }
+  };
+
+  $("#verifyForm").onsubmit = async e => {
+    e.preventDefault();
+    const token = String(new FormData(e.target).get("token")).trim();
+    busy = true;
+    try {
+      const { data, error } = await sb.auth.verifyOtp({ email: pendingEmail || readSaved().email, token, type: "signup" });
+      if (error) return notice(friendly(error), true);
+      user = data.user;
+      await finishSignup();
+    } catch (err) { fail(err); } finally { busy = false; }
+  };
+  $("#resendBtn").onclick = async () => {
+    const { error } = await sb.auth.resend({ type: "signup", email: pendingEmail || readSaved().email });
+    if (error) return notice(friendly(error), true);
+    notice("تم إرسال رمز جديد.");
+  };
+
+  async function finishSignup() {
+    const d = readSaved();
+    if (!d.kind) { await loadSession(); return; }
+    let result;
+    if (d.kind === "owner") {
+      result = await sb.rpc("request_company_account", {
+        p_name: d.company, p_type: d.companyType, p_type_other: d.companyTypeOther || null,
+        p_address: d.address || "", p_phone: d.phone, p_contact_email: d.email,
+        p_has_supervisors: !!d.supervisors, p_country: d.country
+      });
+    } else {
+      result = await sb.rpc("request_employee_join", {
+        p_join_code: d.joinCode, p_name: d.name, p_phone: d.phone, p_job_title: d.jobTitle || "",
+        p_country: d.country, p_residency_id: d.residency || null
+      });
+    }
+    if (result.error) {
+      notice(friendly(result.error), true);
+      await loadSession();
+      return;
+    }
+    sessionStorage.removeItem("bayaan-signup");
+    toast("تم إرسال طلبك بنجاح.");
+    await loadSession();
+  }
+
+  // ---------- login / logout ----------
+  $("#loginForm").onsubmit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const email = String(f.get("email")).trim();
+    const btn = e.target.querySelector("button");
+    btn.disabled = true;
+    try {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password: String(f.get("password")) });
+      if (error) {
+        if (/Email not confirmed/i.test(error.message)) {
+          pendingEmail = email; showAuthPanel("verify");
+        }
+        return notice(friendly(error), true);
+      }
+      user = data.user;
+      await loadSession();
+    } catch (err) { fail(err); } finally { btn.disabled = false; }
+  };
+  $("#logoutBtn").onclick = async () => {
+    await sb.auth.signOut();
+    user = null; profile = null; company = null;
+    setView("authView"); showAuthPanel("login");
+  };
+  $("#pendingRefresh").onclick = async () => {
+    if (profile?.role === "pending" && readSaved().kind) await finishSignup();
+    else await loadSession();
+  };
+
+  // ---------- session & routing ----------
+  function showPending() {
+    $("#pendingText").textContent = profile?.role === "employee_pending"
+      ? "طلب انضمامك إلى الشركة قيد المراجعة. ستظهر لك مساحة العمل بعد القبول."
+      : "طلب إنشاء شركتك قيد مراجعة إدارة بيان. ستظهر لك مساحة العمل بعد التفعيل.";
+    setView("pendingView");
+  }
+  function enterApp() {
+    setView("appView");
+    const admin = isAdmin();
+    $("#mainNav").classList.toggle("admin-only", admin);
+    $("#adminNav").classList.toggle("hidden", !admin);
+    $$("#mainNav [data-mgr]").forEach(b => b.classList.toggle("hidden", !isManager()));
+    $$("#mainNav [data-owner]").forEach(b => b.classList.toggle("hidden", !isOwner()));
+    $("#roleLabel").textContent = admin ? "مدير المنصة" : ROLE_LABEL[profile.role] || "مساحة العمل";
+    $("#welcomeTitle").textContent = admin ? "لوحة إدارة بيان" : `أهلاً ${profile.full_name || ""}`.trim();
+    $("#companySubtitle").textContent = admin ? "مراجعة الشركات والمستخدمين والطلبات" : (company?.name || "");
+    const logo = $("#companyLogo");
+    if (admin || !company?.logo_url) {
+      logo.textContent = (admin ? "ب" : (company?.name || "ب")).slice(0, 1);
+    } else {
+      logo.innerHTML = `<img src="${esc(company.logo_url)}" alt="شعار الشركة">`;
+    }
+  }
+  async function loadSession() {
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      user = session?.user || null;
+      if (!user) { setView("authView"); return; }
+      const { data: p, error } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+      if (error) throw error;
+      profile = p; company = null;
+      if (!profile || !["owner", "supervisor", "employee", "admin"].includes(profile.role)) {
+        showPending();
+        return;
+      }
+      if (profile.role === "admin") {
+        enterApp();
+        await renderPage("admin");
+        return;
+      }
+      if (profile.company_id) {
+        const { data: c, error: ce } = await sb.from("companies").select("*").eq("id", profile.company_id).maybeSingle();
+        if (ce) throw ce;
+        company = c;
+      }
+      if (!company || (profile.role === "owner" && company.status !== "approved")) { showPending(); return; }
+      enterApp();
+      await renderPage("overview");
+    } catch (err) {
+      fail(err);
+      setView("authView");
+    }
+  }
+
+  // ---------- navigation ----------
+  function guideBody() {
+    return `<ol class="guide-steps">
+      <li>ادخل إلى الموقع الرسمي للإدارة: <a href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">ah13-ar.com</a></li>
+      <li>انزل إلى أسفل الصفحة.</li>
+      <li>اختر التواصل عبر واتساب.</li>
+      <li>راسل الإدارة واذكر اسم شركتك وبريدك المسجل في بيان.</li>
+    </ol>
+    <p class="tiny" style="margin-top:12px">لا تشارك كلمة المرور أو رمز التحقق مع أي شخص.</p>`;
+  }
+  function showGuide() {
+    $("#modalHost").innerHTML = `<div class="modal-back" id="guideBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">طريقة التواصل مع الإدارة</h2>${guideBody()}
+      <div class="row-actions" style="margin-top:14px">
+        <a class="btn btn-primary" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">فتح موقع الإدارة</a>
+        <button class="btn btn-outline" id="guideClose" type="button">إغلاق</button>
+      </div></div></div>`;
+    $("#guideClose").onclick = () => { $("#modalHost").innerHTML = ""; };
+    $("#guideBack").onclick = ev => { if (ev.target.id === "guideBack") $("#modalHost").innerHTML = ""; };
+  }
+  $$("[data-page-link]").forEach(a => a.addEventListener("click", ev => {
+    ev.preventDefault();
+    if (user && profile) renderPage("contact"); else showGuide();
+  }));
+
+  const PAGES = {};
+  async function renderPage(page) {
+    if (!profile) return;
+    if (isAdmin()) page = page === "contact" ? "contact" : "admin";
+    else if (page === "admin") page = "overview";
+    if (["team", "structure", "reports"].includes(page) && !isManager()) page = "overview";
+    if (page === "settings" && !isOwner()) page = "overview";
+    $$(".nav-pills button").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+    $("#pageContent").innerHTML = `<div class="card"><p class="muted">جاري التحميل…</p></div>`;
+    try {
+      await PAGES[page]();
+    } catch (err) {
+      console.error(err);
+      $("#pageContent").innerHTML = empty(friendly(err));
+    }
+  }
+  $$(".nav-pills button").forEach(b => b.addEventListener("click", () => renderPage(b.dataset.page)));
+
+  // Staff list (owner/supervisor only) used by forms and dropdowns.
+  async function loadStaff() {
+    const { data, error } = await sb.from("profiles").select("id,full_name,role")
+      .eq("company_id", company.id).in("role", ["employee", "supervisor"]).order("full_name");
+    if (error) throw error;
+    employeesCache = data || [];
+    return employeesCache;
+  }
+
+  // ---------- overview ----------
+  PAGES.overview = async () => {
+    const mgr = isManager();
+    const head = { count: "exact", head: true };
+    const q = [
+      sb.from("work_records").select("record_type,amount,work_date,note,emp:employee_id(full_name)").order("work_date", { ascending: false }).limit(300),
+      sb.from("tasks").select("id", head).neq("status", "completed"),
+      sb.from("loan_requests").select("id", head).eq("status", "pending")
+    ];
+    if (mgr) {
+      q.push(sb.from("profiles").select("id", head).eq("company_id", company.id).in("role", ["employee", "supervisor"]));
+      q.push(sb.from("employee_requests").select("id", head).eq("company_id", company.id).eq("status", "pending"));
+    }
+    const [rec, tasks, loans, members, reqs] = await Promise.all(q);
+    if (rec.error) throw rec.error;
+    const records = rec.data || [];
+    const advances = records.filter(r => r.record_type === "advance").reduce((s, r) => s + Number(r.amount || 0), 0);
+    const cards = mgr ? [
+      ["أعضاء الفريق", members?.count ?? 0, ""],
+      ["طلبات انضمام معلقة", reqs?.count ?? 0, ""],
+      ["سلف معلقة", loans.count ?? 0, ""],
+      ["مهام مفتوحة", tasks.count ?? 0, ""]
+    ] : [
+      ["سجلاتي", records.length, ""],
+      ["سلفي المعلقة", loans.count ?? 0, ""],
+      ["مهامي المفتوحة", tasks.count ?? 0, ""],
+      ["إجمالي سلفي", money(advances), "raw"]
+    ];
+    const statusCard = `<div class="card"><div class="stat-label">حالة الشركة</div><div class="stat-value" style="font-size:18px">${badge(company?.status || "approved")}</div><div class="tiny" style="margin-top:8px">${esc(company?.name || "")} · ${esc(curOf().name)} · ${esc(curOf().cur)}</div></div>`;
+    $("#pageContent").innerHTML = `
+      <div class="grid">${cards.map(([l, v, kind]) => `<div class="card"><div class="stat-label">${esc(l)}</div><div class="stat-value">${kind === "raw" ? v : esc(v)}</div></div>`).join("")}</div>
+      <div class="grid" style="grid-template-columns:repeat(2,1fr)">${statusCard}${mgr ? `<div class="card"><h2>كود دعوة الفريق</h2><p class="muted">شارك الكود مع الموظف ليرسل طلب انضمام. لا تنشره علناً.</p><div class="inline-form"><input readonly value="${esc(company.join_code)}" aria-label="كود الشركة"><button class="btn btn-primary" id="copyJoin" type="button">نسخ الكود</button></div></div>` : ""}</div>
+      <div class="card"><div class="section-head"><h2>آخر النشاطات</h2><button class="btn btn-outline" data-go="records" type="button">عرض السجلات</button></div>${records.length ? recordsTable(records.slice(0, 8), false) : empty("لا توجد سجلات بعد. ابدأ بتسجيل حضور أو سلفة أو إجازة.")}</div>`;
+    $$("[data-go]").forEach(b => b.onclick = () => renderPage(b.dataset.go));
+    const copy = $("#copyJoin");
+    if (copy) copy.onclick = () => copyText(company.join_code, "تم نسخ كود الشركة");
+  };
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast(okMsg)).catch(() => toast("تعذر النسخ، انسخ الكود يدوياً", true));
+    } else {
+      toast("انسخ الكود يدوياً", true);
+    }
+  }
+
+  // ---------- records (attendance / absence / leave / advance / note) ----------
+  function recordsTable(rows, canDelete) {
+    return `<div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الموظف</th><th>النوع</th><th>القيمة</th><th>التفاصيل</th>${canDelete ? "<th>إجراء</th>" : ""}</tr></thead><tbody>${rows.map(r => `<tr>
+      <td>${fmtDate(r.work_date)}</td><td>${esc(r.emp?.full_name || "—")}</td><td>${esc(TYPE_LABEL[r.record_type] || r.record_type)}</td>
+      <td>${r.amount != null ? money(r.amount) : "—"}</td><td>${esc(r.note || "—")}</td>
+      ${canDelete ? `<td><button class="btn btn-outline danger-btn" data-del-rec="${esc(r.id)}" type="button">حذف</button></td>` : ""}
+    </tr>`).join("")}</tbody></table></div>`;
+  }
+  PAGES.records = async () => {
+    const mgr = isManager();
+    if (mgr) await loadStaff();
+    const { data: rows, error } = await sb.from("work_records")
+      .select("*,emp:employee_id(full_name)").order("work_date", { ascending: false }).limit(500);
+    if (error) throw error;
+    const staffOpts = employeesCache.map(s => `<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("");
+    $("#pageContent").innerHTML = `
+      <div class="card"><h2>تسجيل حضور أو غياب أو إجازة أو ملاحظة</h2>
+        <form id="recordForm"><div class="field-grid">
+          ${mgr ? `<label>الموظف<select name="employee" required>${staffOpts || '<option value="">لا يوجد موظفون بعد</option>'}</select></label>` : ""}
+          <label>نوع السجل<select name="type">${TYPES.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></label>
+          <label>التاريخ<input name="date" type="date" value="${today()}" required></label>
+          <label>القيمة (اختياري، ${esc(curOf().label)})<input name="amount" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <label style="grid-column:1/-1">التفاصيل<textarea name="note" rows="2" maxlength="500" placeholder="أضف توضيحاً إن لزم"></textarea></label>
+        </div><button class="btn btn-primary" type="submit">حفظ السجل</button></form>
+      </div>
+      <div class="card"><div class="section-head"><h2>السجل</h2><button id="exportRecords" class="btn btn-outline" type="button">تصدير CSV</button></div>
+        ${rows.length ? recordsTable(rows, isOwner()) : empty("لا توجد سجلات حتى الآن.")}</div>`;
+    $("#recordForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const employee = mgr ? String(f.get("employee") || "") : user.id;
+      if (!employee) return toast("اختر الموظف أولاً", true);
+      const { error: err } = await sb.from("work_records").insert({
+        company_id: company.id, employee_id: employee, record_type: f.get("type"), work_date: f.get("date"),
+        amount: f.get("amount") ? Number(f.get("amount")) : null, note: String(f.get("note") || "").trim() || null
+      });
+      if (err) return fail(err);
+      toast("تم حفظ السجل");
+      renderPage("records");
+    };
+    $$("[data-del-rec]").forEach(b => b.onclick = () => deleteRow("work_records", b.dataset.delRec, () => renderPage("records")));
+    $("#exportRecords").onclick = () => downloadCSV("bayaan-records.csv", [
+      ["التاريخ", "الموظف", "النوع", "القيمة", "العملة", "التفاصيل"],
+      ...rows.map(r => [r.work_date, r.emp?.full_name || "", TYPE_LABEL[r.record_type] || r.record_type, r.amount ?? "", curOf().cur, r.note || ""])
+    ]);
+  };
+
+  // ---------- loans ----------
+  function loansTable(loans, mgr) {
+    return `<div class="table-wrap"><table><thead><tr><th>الموظف</th><th>المبلغ</th><th>تاريخ الطلب</th><th>السداد المقترح</th><th>السبب</th><th>الحالة</th>${mgr ? "<th>إجراء</th>" : ""}</tr></thead><tbody>${loans.map(l => `<tr>
+      <td>${esc(l.emp?.full_name || "—")}</td><td>${money(l.amount)}</td><td>${fmtDate(l.requested_date)}</td><td>${fmtDate(l.due_date)}</td>
+      <td>${esc(l.reason)}</td><td>${badge(l.status, LOAN_LABEL[l.status])}</td>
+      ${mgr ? `<td class="row-actions">${l.status === "pending"
+        ? `<button class="btn btn-primary" data-loan="${esc(l.id)}" data-status="approved" type="button">موافقة</button><button class="btn btn-outline" data-loan="${esc(l.id)}" data-status="rejected" type="button">رفض</button>`
+        : l.status === "approved" ? `<button class="btn btn-outline" data-loan="${esc(l.id)}" data-status="paid" type="button">تم السداد</button>` : "—"}</td>` : ""}
+    </tr>`).join("")}</tbody></table></div>`;
+  }
+  PAGES.loans = async () => {
+    const mgr = isManager();
+    const { data: loans, error } = await sb.from("loan_requests")
+      .select("*,emp:employee_id(full_name)").order("created_at", { ascending: false }).limit(300);
+    if (error) throw error;
+    const form = mgr ? "" : `<div class="card"><h2>طلب سلفة جديدة</h2>
+      <form id="loanForm"><div class="field-grid">
+        <label>المبلغ المطلوب (${esc(curOf().label)})<input name="amount" type="number" min="1" step="0.01" required></label>
+        <label>تاريخ الطلب<input name="requested" type="date" value="${today()}" required></label>
+        <label>تاريخ السداد المقترح<input name="due" type="date"></label>
+      </div><label>سبب طلب السلفة<textarea name="reason" rows="3" required maxlength="1000"></textarea></label>
+      <button class="btn btn-primary" type="submit">إرسال طلب السلفة</button></form></div>`;
+    $("#pageContent").innerHTML = `${form}<div class="card"><div class="section-head"><h2>${mgr ? "طلبات السلف للفريق" : "سلفي وطلباتي"}</h2><button id="loanExport" class="btn btn-outline" type="button">تصدير CSV</button></div>
+      ${loans.length ? loansTable(loans, mgr) : empty("لا توجد طلبات سلف حتى الآن.")}</div>`;
+    if ($("#loanForm")) $("#loanForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const due = f.get("due") || null;
+      if (due && due < f.get("requested")) return toast("تاريخ السداد يجب أن يكون بعد تاريخ الطلب", true);
+      const { error: err } = await sb.from("loan_requests").insert({
+        company_id: company.id, employee_id: user.id, amount: Number(f.get("amount")),
+        requested_date: f.get("requested"), due_date: due, reason: String(f.get("reason")).trim()
+      });
+      if (err) return fail(err);
+      toast("تم إرسال طلب السلفة للمراجعة");
+      renderPage("loans");
+    };
+    $$("[data-loan]").forEach(b => b.onclick = async () => {
+      const { error: err } = await sb.rpc("decide_loan_request", { p_loan_id: b.dataset.loan, p_status: b.dataset.status });
+      if (err) return fail(err);
+      toast("تم تحديث طلب السلفة");
+      renderPage("loans");
+    });
+    $("#loanExport").onclick = () => downloadCSV("bayaan-loans.csv", [
+      ["الموظف", "المبلغ", "العملة", "تاريخ الطلب", "تاريخ السداد", "السبب", "الحالة"],
+      ...loans.map(l => [l.emp?.full_name || "", l.amount, curOf().cur, l.requested_date, l.due_date || "", l.reason, LOAN_LABEL[l.status] || l.status])
+    ]);
+  };
+
+  // ---------- tasks ----------
+  PAGES.tasks = async () => {
+    const mgr = isManager();
+    if (mgr) await loadStaff();
+    const { data: tasks, error } = await sb.from("tasks")
+      .select("*,assignee:assigned_to(full_name)").order("created_at", { ascending: false }).limit(300);
+    if (error) throw error;
+    const staffOpts = employeesCache.map(s => `<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("");
+    $("#pageContent").innerHTML = `
+      ${mgr ? `<div class="card"><h2>إسناد مهمة جديدة</h2>
+        <form id="taskForm">
+          <label>عنوان المهمة<input name="title" required maxlength="160"></label>
+          <div class="field-grid">
+            <label>المسؤول<select name="assigned" required>${staffOpts || '<option value="">لا يوجد موظفون بعد</option>'}</select></label>
+            <label>تاريخ التسليم<input name="due" type="date"></label>
+            <label>الأولوية<select name="priority"><option value="normal">عادية</option><option value="high">عالية</option><option value="urgent">عاجلة</option></select></label>
+          </div>
+          <label>تفاصيل المهمة<textarea name="description" rows="2" maxlength="1000"></textarea></label>
+          <button class="btn btn-primary" type="submit">إسناد المهمة</button>
+        </form></div>` : ""}
+      <div class="card"><h2>المهام</h2>${tasks.length ? `<div class="table-wrap"><table><thead><tr><th>المهمة</th><th>المسؤول</th><th>تاريخ التسليم</th><th>الأولوية</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${tasks.map(t => `<tr>
+          <td>${esc(t.title)}<br><small>${esc(t.description || "")}</small></td>
+          <td>${esc(t.assignee?.full_name || "—")}</td><td>${fmtDate(t.due_date)}</td>
+          <td>${esc(PRIORITY_LABEL[t.priority] || t.priority)}</td><td>${badge(t.status, TASK_LABEL[t.status])}</td>
+          <td class="row-actions">${t.status !== "completed" && (t.assigned_to === user.id || mgr)
+            ? `${t.status === "pending" ? `<button class="btn btn-outline" data-task="${esc(t.id)}" data-status="in_progress" type="button">بدء</button>` : ""}<button class="btn btn-primary" data-task="${esc(t.id)}" data-status="completed" type="button">إنجاز</button>` : "—"}
+            ${isOwner() ? `<button class="btn btn-outline danger-btn" data-del-task="${esc(t.id)}" type="button">حذف</button>` : ""}</td>
+        </tr>`).join("")}</tbody></table></div>` : empty("لا توجد مهام حالياً.")}</div>`;
+    if ($("#taskForm")) $("#taskForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const { error: err } = await sb.from("tasks").insert({
+        company_id: company.id, title: String(f.get("title")).trim(), description: String(f.get("description") || "").trim() || null,
+        assigned_to: f.get("assigned"), due_date: f.get("due") || null, priority: f.get("priority"), created_by: user.id
+      });
+      if (err) return fail(err);
+      toast("تم إسناد المهمة");
+      renderPage("tasks");
+    };
+    $$("[data-task]").forEach(b => b.onclick = async () => {
+      const { error: err } = await sb.rpc("update_task_status", { p_task_id: b.dataset.task, p_status: b.dataset.status });
+      if (err) return fail(err);
+      renderPage("tasks");
+    });
+    $$("[data-del-task]").forEach(b => b.onclick = () => deleteRow("tasks", b.dataset.delTask, () => renderPage("tasks")));
+  };
+
+  // ---------- announcements ----------
+  PAGES.announcements = async () => {
+    const mgr = isManager();
+    const { data: items, error } = await sb.from("announcements")
+      .select("*,author:created_by(full_name)").order("created_at", { ascending: false }).limit(100);
+    if (error) throw error;
+    $("#pageContent").innerHTML = `
+      ${mgr ? `<div class="card"><h2>نشر إعلان أو تنبيه</h2>
+        <form id="annForm">
+          <label>العنوان<input name="title" required maxlength="160"></label>
+          <label>نص الإعلان<textarea name="body" rows="4" required maxlength="3000"></textarea></label>
+          <button class="btn btn-primary" type="submit">نشر</button>
+        </form></div>` : ""}
+      <div class="card"><h2>الإعلانات والتنبيهات</h2>
+        ${items.length ? items.map(a => `<div class="ann">
+            <h3>${esc(a.title)}</h3><p>${esc(a.body)}</p>
+            <small>${esc(a.author?.full_name || "الإدارة")} · ${fmtDate(a.created_at)}</small>
+            ${mgr ? ` <button class="btn btn-outline danger-btn" data-del-ann="${esc(a.id)}" type="button">حذف</button>` : ""}
+          </div>`).join("") : empty("لا توجد إعلانات حالياً.")}</div>`;
+    if ($("#annForm")) $("#annForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const { error: err } = await sb.from("announcements").insert({
+        company_id: company.id, title: String(f.get("title")).trim(), body: String(f.get("body")).trim(), created_by: user.id
+      });
+      if (err) return fail(err);
+      toast("تم نشر الإعلان");
+      renderPage("announcements");
+    };
+    $$("[data-del-ann]").forEach(b => b.onclick = () => deleteRow("announcements", b.dataset.delAnn, () => renderPage("announcements")));
+  };
+
+  // ---------- payroll (managers create; employees see their own) ----------
+  PAGES.payroll = async () => {
+    const mgr = isManager();
+    if (mgr) await loadStaff();
+    const { data: rows, error } = await sb.from("payroll")
+      .select("*,emp:employee_id(full_name)").order("period_start", { ascending: false }).limit(300);
+    if (error) throw error;
+    const staffOpts = employeesCache.map(s => `<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("");
+    const net = r => Number(r.base_salary) + Number(r.additions) - Number(r.deductions);
+    $("#pageContent").innerHTML = `
+      ${mgr ? `<div class="card"><h2>إضافة كشف راتب</h2>
+        <form id="payrollForm">
+          <div class="field-grid">
+            <label>الموظف<select name="employee" required>${staffOpts || '<option value="">لا يوجد موظفون بعد</option>'}</select></label>
+            <label>بداية الفترة<input type="date" name="start" required></label>
+            <label>نهاية الفترة<input type="date" name="end" required></label>
+            <label>الراتب الأساسي (${esc(curOf().label)})<input type="number" min="0" step="0.01" name="base" required></label>
+            <label>الإضافات<input type="number" min="0" step="0.01" name="adds" value="0"></label>
+            <label>الخصومات<input type="number" min="0" step="0.01" name="deduct" value="0"></label>
+          </div>
+          <label>ملاحظات<textarea name="note" rows="2" maxlength="500"></textarea></label>
+          <button class="btn btn-primary" type="submit">حفظ الكشف</button>
+        </form></div>` : ""}
+      <div class="card"><div class="section-head"><h2>كشوف الرواتب</h2><button id="payExport" class="btn btn-outline" type="button">تصدير CSV</button></div>
+        ${rows.length ? `<div class="table-wrap"><table><thead><tr><th>الموظف</th><th>الفترة</th><th>الأساسي</th><th>الإضافات</th><th>الخصومات</th><th>الصافي</th><th>الحالة</th></tr></thead><tbody>${rows.map(r => `<tr>
+          <td>${esc(r.emp?.full_name || "—")}</td><td>${fmtDate(r.period_start)} - ${fmtDate(r.period_end)}</td>
+          <td>${money(r.base_salary)}</td><td>${money(r.additions)}</td><td>${money(r.deductions)}</td>
+          <td><b>${money(net(r))}</b></td><td>${badge(r.status)}</td></tr>`).join("")}</tbody></table></div>`
+          : empty("لا توجد كشوف رواتب.")}</div>`;
+    if ($("#payrollForm")) $("#payrollForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      if (f.get("end") < f.get("start")) return toast("نهاية الفترة يجب أن تكون بعد بدايتها", true);
+      const { error: err } = await sb.from("payroll").insert({
+        company_id: company.id, employee_id: f.get("employee"), period_start: f.get("start"), period_end: f.get("end"),
+        base_salary: Number(f.get("base")), additions: Number(f.get("adds") || 0), deductions: Number(f.get("deduct") || 0),
+        note: String(f.get("note") || "").trim() || null, created_by: user.id
+      });
+      if (err) return fail(err);
+      toast("تم حفظ كشف الراتب");
+      renderPage("payroll");
+    };
+    $("#payExport").onclick = () => downloadCSV("bayaan-payroll.csv", [
+      ["الموظف", "بداية الفترة", "نهاية الفترة", "الأساسي", "الإضافات", "الخصومات", "الصافي", "العملة", "الحالة"],
+      ...rows.map(r => [r.emp?.full_name || "", r.period_start, r.period_end, r.base_salary, r.additions, r.deductions, net(r), curOf().cur, r.status])
+    ]);
+  };
+
+  // ---------- team (code, join requests, members) ----------
+  PAGES.team = async () => {
+    const [req, mem] = await Promise.all([
+      sb.from("employee_requests").select("id,user_id,full_name,email,phone,job_title,status,created_at")
+        .eq("company_id", company.id).order("created_at", { ascending: false }),
+      sb.from("profiles").select("id,full_name,email,phone,job_title,role,avatar_url")
+        .eq("company_id", company.id).in("role", ["employee", "supervisor"]).order("full_name")
+    ]);
+    if (req.error) throw req.error;
+    if (mem.error) throw mem.error;
+    const requests = req.data || [], members = mem.data || [];
+    const pendingCount = requests.filter(x => x.status === "pending").length;
+    $("#pageContent").innerHTML = `
+      <div class="card"><div class="section-head"><h2>كود دعوة الفريق</h2><span class="badge good">مشاركة آمنة</span></div>
+        <p class="muted">شارك الكود مع الموظف أو العامل. بعد التسجيل سيظهر طلبه هنا للموافقة.</p>
+        <div class="inline-form"><input readonly value="${esc(company.join_code)}" aria-label="كود الشركة"><button class="btn btn-primary" id="copyTeamCode" type="button">نسخ الكود</button></div></div>
+      <div class="card"><div class="section-head"><h2>طلبات الانضمام</h2><span class="badge">${pendingCount} طلب معلق</span></div>
+        ${requests.length ? `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>المسمى</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>${requests.map(r => `<tr>
+          <td>${esc(r.full_name)}</td><td>${esc(r.email)}</td><td>${esc(r.phone || "—")}</td><td>${esc(r.job_title || "—")}</td><td>${badge(r.status)}</td>
+          <td class="row-actions">${r.status === "pending"
+            ? `<button class="btn btn-primary" data-req="${esc(r.id)}" data-approve="1" type="button">قبول</button><button class="btn btn-outline" data-req="${esc(r.id)}" data-approve="0" type="button">رفض</button>`
+            : "—"}</td></tr>`).join("")}</tbody></table></div>` : empty("لا توجد طلبات انضمام.")}</div>
+      <div class="card"><h2>الفريق (${members.length})</h2>
+        ${members.length ? `<div class="table-wrap"><table><thead><tr><th>الصورة</th><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>المسمى</th><th>الدور</th><th>إجراء</th></tr></thead><tbody>${members.map(m => `<tr>
+          <td>${m.avatar_url ? `<img class="avatar-mini" src="${esc(m.avatar_url)}" alt="صورة ${esc(m.full_name)}">` : "—"}</td>
+          <td>${esc(m.full_name)}</td><td>${esc(m.email)}</td><td>${esc(m.phone || "—")}</td><td>${esc(m.job_title || "—")}</td>
+          <td>${m.role === "supervisor" ? "مشرف" : "موظف"}</td>
+          <td>${isOwner() ? (m.role === "employee"
+            ? `<button class="btn btn-outline" data-role="${esc(m.id)}" data-to="supervisor" type="button">ترقية لمشرف</button>`
+            : `<button class="btn btn-outline" data-role="${esc(m.id)}" data-to="employee" type="button">إلغاء الإشراف</button>`) : "عرض فقط"}</td>
+        </tr>`).join("")}</tbody></table></div>` : empty("لم ينضم أي موظف حتى الآن.")}</div>`;
+    $("#copyTeamCode").onclick = () => copyText(company.join_code, "تم نسخ كود الدعوة");
+    $$("[data-req]").forEach(b => b.onclick = async () => {
+      const { error: err } = await sb.rpc("decide_employee_request", { p_request_id: b.dataset.req, p_approve: b.dataset.approve === "1" });
+      if (err) return fail(err);
+      toast(b.dataset.approve === "1" ? "تم قبول الموظف" : "تم رفض الطلب");
+      renderPage("team");
+    });
+    $$("[data-role]").forEach(b => b.onclick = async () => {
+      const { error: err } = await sb.rpc("set_member_role", { p_user_id: b.dataset.role, p_role: b.dataset.to });
+      if (err) return fail(err);
+      toast("تم تحديث صلاحية العضو");
+      renderPage("team");
+    });
+  };
+
+  // ---------- structure (branches & departments) ----------
+  PAGES.structure = async () => {
+    await loadStaff();
+    const [br, dp] = await Promise.all([
+      sb.from("branches").select("*").eq("company_id", company.id).order("name"),
+      sb.from("departments").select("*,mgr:manager_id(full_name)").eq("company_id", company.id).order("name")
+    ]);
+    if (br.error) throw br.error;
+    if (dp.error) throw dp.error;
+    const mgrOpts = employeesCache.map(s => `<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("");
+    $("#pageContent").innerHTML = `<div class="two-col">
+      <div class="card"><h2>الفروع</h2>
+        <form id="branchForm" class="field-grid" style="grid-template-columns:1fr">
+          <label>اسم الفرع<input name="name" required maxlength="120"></label>
+          <label>العنوان (اختياري)<input name="address" maxlength="200"></label>
+          <button class="btn btn-primary" type="submit">إضافة فرع</button>
+        </form>
+        ${br.data?.length ? `<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>الفرع</th><th>العنوان</th><th>إجراء</th></tr></thead><tbody>${br.data.map(b => `<tr><td>${esc(b.name)}</td><td>${esc(b.address || "—")}</td><td><button class="btn btn-outline danger-btn" data-del="branches" data-id="${esc(b.id)}" type="button">حذف</button></td></tr>`).join("")}</tbody></table></div>` : empty("لا توجد فروع مضافة.")}
+      </div>
+      <div class="card"><h2>الأقسام</h2>
+        <form id="deptForm" class="field-grid" style="grid-template-columns:1fr">
+          <label>اسم القسم<input name="name" required maxlength="120"></label>
+          <label>مدير القسم (اختياري)<select name="manager"><option value="">بدون</option>${mgrOpts}</select></label>
+          <button class="btn btn-primary" type="submit">إضافة قسم</button>
+        </form>
+        ${dp.data?.length ? `<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>القسم</th><th>المدير</th><th>إجراء</th></tr></thead><tbody>${dp.data.map(d => `<tr><td>${esc(d.name)}</td><td>${esc(d.mgr?.full_name || "—")}</td><td><button class="btn btn-outline danger-btn" data-del="departments" data-id="${esc(d.id)}" type="button">حذف</button></td></tr>`).join("")}</tbody></table></div>` : empty("لا توجد أقسام مضافة.")}
+      </div></div>`;
+    $("#branchForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const { error: err } = await sb.from("branches").insert({ company_id: company.id, name: String(f.get("name")).trim(), address: String(f.get("address") || "").trim() || null });
+      if (err) return fail(err);
+      toast("تمت إضافة الفرع");
+      renderPage("structure");
+    };
+    $("#deptForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const { error: err } = await sb.from("departments").insert({ company_id: company.id, name: String(f.get("name")).trim(), manager_id: f.get("manager") || null });
+      if (err) return fail(err);
+      toast("تمت إضافة القسم");
+      renderPage("structure");
+    };
+    $$("[data-del]").forEach(b => b.onclick = () => deleteRow(b.dataset.del, b.dataset.id, () => renderPage("structure")));
+  };
+
+  // ---------- reports ----------
+  PAGES.reports = async () => {
+    const firstDay = today().slice(0, 8) + "01";
+    const from = $("#repFrom")?.value || firstDay, to = $("#repTo")?.value || today();
+    const [rec, loans, pay, tasks] = await Promise.all([
+      sb.from("work_records").select("*,emp:employee_id(full_name)").gte("work_date", from).lte("work_date", to).order("work_date"),
+      sb.from("loan_requests").select("*,emp:employee_id(full_name)").gte("requested_date", from).lte("requested_date", to),
+      sb.from("payroll").select("*,emp:employee_id(full_name)").gte("period_start", from).lte("period_end", to),
+      sb.from("tasks").select("*,assignee:assigned_to(full_name)").gte("created_at", from).lte("created_at", to + "T23:59:59")
+    ]);
+    for (const r of [rec, loans, pay, tasks]) if (r.error) throw r.error;
+    const records = rec.data, summary = {};
+    records.forEach(r => {
+      const k = r.emp?.full_name || "—";
+      summary[k] ??= { name: k, attendance: 0, absence: 0, leave: 0, advance: 0, advanceSum: 0 };
+      if (r.record_type in summary[k]) summary[k][r.record_type]++;
+      if (r.record_type === "advance") summary[k].advanceSum += Number(r.amount || 0);
+    });
+    const rows = Object.values(summary);
+    $("#pageContent").innerHTML = `
+      <div class="card"><div class="section-head"><h2>فترة التقرير</h2></div>
+        <div class="field-grid">
+          <label>من<input type="date" id="repFrom" value="${from}"></label>
+          <label>إلى<input type="date" id="repTo" value="${to}"></label>
+        </div>
+        <div class="row-actions" style="margin-top:12px"><button class="btn btn-primary" id="repApply" type="button">عرض التقرير</button></div></div>
+      <div class="grid">
+        <div class="card"><div class="stat-label">سجلات الحضور</div><div class="stat-value">${records.filter(r => r.record_type === "attendance").length}</div></div>
+        <div class="card"><div class="stat-label">أيام غياب</div><div class="stat-value">${records.filter(r => r.record_type === "absence").length}</div></div>
+        <div class="card"><div class="stat-label">إجازات</div><div class="stat-value">${records.filter(r => r.record_type === "leave").length}</div></div>
+        <div class="card"><div class="stat-label">طلبات سلف في الفترة</div><div class="stat-value">${loans.data.length}</div></div>
+      </div>
+      <div class="card"><div class="section-head"><h2>ملخص الموظفين</h2><button class="btn btn-outline" id="expSummary" type="button">تصدير CSV</button></div>
+        ${rows.length ? `<div class="table-wrap"><table><thead><tr><th>الموظف</th><th>حضور</th><th>غياب</th><th>إجازات</th><th>سلف مسجلة</th></tr></thead><tbody>${rows.map(s => `<tr><td>${esc(s.name)}</td><td>${s.attendance}</td><td>${s.absence}</td><td>${s.leave}</td><td>${money(s.advanceSum)}</td></tr>`).join("")}</tbody></table></div>` : empty("لا توجد بيانات في هذه الفترة.")}
+      </div>
+      <div class="card"><h2>تصدير البيانات</h2><p class="muted">ملفات CSV تفتح مباشرة في Excel.</p>
+        <div class="row-actions">
+          <button class="btn btn-primary" id="expRec" type="button">السجلات</button>
+          <button class="btn btn-outline" id="expLoans" type="button">السلف</button>
+          <button class="btn btn-outline" id="expPay" type="button">الرواتب</button>
+          <button class="btn btn-outline" id="expTasks" type="button">المهام</button>
+        </div></div>`;
+    $("#repApply").onclick = () => renderPage("reports");
+    $("#expSummary").onclick = () => downloadCSV("bayaan-summary.csv", [
+      ["الموظف", "حضور", "غياب", "إجازات", "سلف", "إجمالي السلف", "العملة"],
+      ...rows.map(s => [s.name, s.attendance, s.absence, s.leave, s.advance, s.advanceSum, curOf().cur])
+    ]);
+    $("#expRec").onclick = () => downloadCSV("bayaan-records.csv", [
+      ["التاريخ", "الموظف", "النوع", "القيمة", "العملة", "التفاصيل"],
+      ...records.map(r => [r.work_date, r.emp?.full_name || "", TYPE_LABEL[r.record_type] || r.record_type, r.amount ?? "", curOf().cur, r.note || ""])
+    ]);
+    $("#expLoans").onclick = () => downloadCSV("bayaan-loans.csv", [
+      ["الموظف", "المبلغ", "العملة", "تاريخ الطلب", "السبب", "الحالة"],
+      ...loans.data.map(l => [l.emp?.full_name || "", l.amount, curOf().cur, l.requested_date, l.reason, LOAN_LABEL[l.status] || l.status])
+    ]);
+    $("#expPay").onclick = () => downloadCSV("bayaan-payroll.csv", [
+      ["الموظف", "بداية الفترة", "نهاية الفترة", "الأساسي", "الإضافات", "الخصومات", "الصافي", "العملة"],
+      ...pay.data.map(r => [r.emp?.full_name || "", r.period_start, r.period_end, r.base_salary, r.additions, r.deductions, Number(r.base_salary) + Number(r.additions) - Number(r.deductions), curOf().cur])
+    ]);
+    $("#expTasks").onclick = () => downloadCSV("bayaan-tasks.csv", [
+      ["المهمة", "المسؤول", "تاريخ التسليم", "الأولوية", "الحالة"],
+      ...tasks.data.map(t => [t.title, t.assignee?.full_name || "", t.due_date || "", PRIORITY_LABEL[t.priority] || t.priority, TASK_LABEL[t.status] || t.status])
+    ]);
+  };
+
+  // ---------- profile ----------
+  PAGES.profile = async () => {
+    const { data: p, error } = await sb.from("profiles").select("*").eq("id", user.id).single();
+    if (error) throw error;
+    profile = p;
+    const photo = p.avatar_url
+      ? `<img class="profile-photo" src="${esc(p.avatar_url)}" alt="صورتي">`
+      : `<div class="profile-photo placeholder">${esc((p.full_name || "ب").slice(0, 1))}</div>`;
+    const rid = p.residency_id ? "•".repeat(Math.max(0, p.residency_id.length - 4)) + p.residency_id.slice(-4) : "—";
+    $("#pageContent").innerHTML = `<div class="card"><h2>ملفي الشخصي</h2>
+      <div class="profile-photo-wrap">${photo}</div>
+      <form id="profileForm">
+        <label>الاسم بالكامل<input name="name" required maxlength="120" value="${esc(p.full_name || "")}"></label>
+        <label>رقم الهاتف<input name="phone" maxlength="20" value="${esc(p.phone || "")}"></label>
+        <label>المسمى الوظيفي<input name="job" maxlength="100" value="${esc(p.job_title || "")}"></label>
+        <label>الدولة<input value="${esc(COUNTRIES[p.country]?.name || "—")}" readonly></label>
+        ${p.country === "SA" ? `<label>رقم الإقامة (للعرض فقط)<input value="${esc(rid)}" readonly></label>` : ""}
+        <label>الصورة الشخصية (اختيارية)<input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label>
+        <p class="tiny">PNG أو JPG أو WebP، بحد أقصى 3 ميجابايت. لا يدعم الموقع رفع التسجيلات الصوتية.</p>
+        <button class="btn btn-primary" type="submit">حفظ الملف الشخصي</button>
+      </form></div>`;
+    $("#profileForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      let avatar_url = p.avatar_url;
+      const file = f.get("photo");
+      if (file && file.size) {
+        if (file.size > 3 * 1024 * 1024) return toast("حجم الصورة أكبر من 3 ميجابايت", true);
+        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) return toast("صيغة الصورة غير مدعومة", true);
+        if (!company?.id) return toast("لا يمكن رفع صورة قبل ربط الحساب بشركة", true);
+        const ext = file.type.split("/")[1].replace("jpeg", "jpg");
+        const path = `${company.id}/${user.id}/avatar-${Date.now()}.${ext}`;
+        const up = await sb.storage.from("employee-photos").upload(path, file, { upsert: true, contentType: file.type });
+        if (up.error) return fail(up.error);
+        avatar_url = sb.storage.from("employee-photos").getPublicUrl(path).data.publicUrl;
+      }
+      const { error: err } = await sb.from("profiles").update({
+        full_name: String(f.get("name")).trim(), phone: String(f.get("phone")).trim(), job_title: String(f.get("job")).trim(), avatar_url
+      }).eq("id", user.id);
+      if (err) return fail(err);
+      toast("تم تحديث ملفك الشخصي");
+      renderPage("profile");
+    };
+  };
+
+  // ---------- company settings (owner) ----------
+  PAGES.settings = async () => {
+    const { data: c, error } = await sb.from("companies").select("*").eq("id", company.id).single();
+    if (error) throw error;
+    company = c;
+    const types = ["مقاولات وإنشاءات", "تقنية وبرمجة", "تجارة ومبيعات", "خدمات", "صناعة", "أخرى"];
+    const isOther = c.company_type === "أخرى" || (c.company_type && !types.includes(c.company_type));
+    $("#pageContent").innerHTML = `<div class="card"><h2>ملف الشركة</h2>
+      <form id="companyForm">
+        <label>اسم الشركة<input name="name" required maxlength="160" value="${esc(c.name)}"></label>
+        <div class="field-grid">
+          <label>نوع النشاط<select name="type">${types.map(t => `<option value="${esc(t)}" ${(isOther ? t === "أخرى" : t === c.company_type) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+          <label id="otherWrap" class="${isOther ? "" : "hidden"}">تفاصيل نوع النشاط<input name="typeOther" maxlength="120" value="${esc(c.company_type_other || (isOther ? c.company_type || "" : ""))}"></label>
+          <label>البريد الرسمي<input name="email" type="email" maxlength="120" value="${esc(c.contact_email || "")}"></label>
+          <label>الهاتف<input name="phone" maxlength="20" value="${esc(c.phone || "")}"></label>
+          <label>العنوان<input name="address" maxlength="200" value="${esc(c.address || "")}"></label>
+          <label>الدولة / العملة<input value="${esc(COUNTRIES[c.country]?.name || "—")} · ${esc(c.currency || "")}" readonly></label>
+        </div>
+        <label class="checkline"><input name="supervisors" type="checkbox" ${c.has_supervisors ? "checked" : ""}> لدينا مشرفون ضمن هيكل الشركة</label>
+        <label>شعار الشركة (اختياري، PNG/JPG/WebP، 2 ميجابايت)<input type="file" name="logo" accept="image/png,image/jpeg,image/webp"></label>
+        <button class="btn btn-primary" type="submit">حفظ التعديلات</button>
+      </form></div>
+      <div class="card"><h2>كود الانضمام</h2><p class="muted">شارك هذا الكود مع فريقك فقط.</p>
+        <div class="inline-form"><input readonly value="${esc(c.join_code)}" aria-label="كود الشركة"><button class="btn btn-outline" id="copyCodeSettings" type="button">نسخ الكود</button></div></div>`;
+    const sel = $("#companyForm select[name=type]");
+    sel.onchange = () => $("#otherWrap").classList.toggle("hidden", sel.value !== "أخرى");
+    $("#copyCodeSettings").onclick = () => copyText(c.join_code, "تم نسخ الكود");
+    $("#companyForm").onsubmit = async e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const type = String(f.get("type"));
+      const typeOther = String(f.get("typeOther") || "").trim();
+      if (type === "أخرى" && !typeOther) return toast("اكتب تفاصيل نوع النشاط", true);
+      let logo_url = c.logo_url;
+      const file = f.get("logo");
+      if (file && file.size) {
+        if (file.size > 2 * 1024 * 1024) return toast("حجم الشعار يجب ألا يتجاوز 2 ميجابايت", true);
+        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) return toast("صيغة الشعار غير مدعومة", true);
+        const ext = file.type.split("/")[1].replace("jpeg", "jpg");
+        const path = `${company.id}/logo-${Date.now()}.${ext}`;
+        const up = await sb.storage.from("company-logos").upload(path, file, { upsert: true, contentType: file.type });
+        if (up.error) return fail(up.error);
+        logo_url = sb.storage.from("company-logos").getPublicUrl(path).data.publicUrl;
+      }
+      const { error: err } = await sb.from("companies").update({
+        name: String(f.get("name")).trim(), company_type: type,
+        company_type_other: type === "أخرى" ? typeOther : null,
+        contact_email: String(f.get("email") || "").trim() || null, phone: String(f.get("phone") || "").trim() || null,
+        address: String(f.get("address") || "").trim() || null, has_supervisors: f.get("supervisors") === "on", logo_url
+      }).eq("id", company.id);
+      if (err) return fail(err);
+      toast("تم تحديث بيانات الشركة");
+      renderPage("settings");
+    };
+  };
+
+  // ---------- contact guide ----------
+  PAGES.contact = async () => {
+    $("#pageContent").innerHTML = `<div class="card"><h2>طريقة التواصل مع الإدارة</h2>
+      <p class="muted">اتبع الخطوات التالية للوصول إلى الإدارة ومطور الموقع.</p>
+      ${guideBody()}
+      <div class="row-actions" style="margin-top:16px"><a class="btn btn-primary" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">زر تواصل مع الإدارة</a></div></div>`;
+  };
+
+  // ---------- admin (RLS enforces access; UI only mirrors it) ----------
+  PAGES.admin = async () => {
+    if (!isAdmin()) return;
+    const head = { count: "exact", head: true };
+    const [cos, users, reqs] = await Promise.all([
+      sb.from("companies").select("*,owner:owner_id(full_name,email)").order("created_at", { ascending: false }),
+      sb.from("profiles").select("id", head),
+      sb.from("employee_requests").select("id", head).eq("status", "pending")
+    ]);
+    if (cos.error) throw cos.error;
+    const list = cos.data || [];
+    const count = s => list.filter(c => c.status === s).length;
+    $("#pageContent").innerHTML = `
+      <div class="grid">
+        <div class="card"><div class="stat-label">إجمالي الشركات</div><div class="stat-value">${list.length}</div></div>
+        <div class="card"><div class="stat-label">شركات بانتظار التفعيل</div><div class="stat-value">${count("pending")}</div></div>
+        <div class="card"><div class="stat-label">شركات مفعّلة</div><div class="stat-value">${count("approved")}</div></div>
+        <div class="card"><div class="stat-label">مستخدمون / طلبات انضمام معلقة</div><div class="stat-value">${users.count ?? 0} / ${reqs.count ?? 0}</div></div>
+      </div>
+      <div class="card"><h2>طلبات تسجيل الشركات</h2>
+        ${list.length ? `<div class="table-wrap"><table><thead><tr><th>الشركة</th><th>صاحب العمل</th><th>النشاط</th><th>الدولة</th><th>التواصل</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>${list.map(c => `<tr>
+          <td>${esc(c.name)}</td><td>${esc(c.owner?.full_name || c.owner?.email || "—")}</td>
+          <td>${esc(c.company_type === "أخرى" ? c.company_type_other || "أخرى" : c.company_type || "—")}</td>
+          <td>${esc(COUNTRIES[c.country]?.name || "—")} · ${esc(c.currency || "")}</td>
+          <td>${esc(c.contact_email || "—")}</td><td>${badge(c.status)}</td>
+          <td class="row-actions">${c.status === "pending"
+            ? `<button class="btn btn-primary" data-co="${esc(c.id)}" data-ok="1" type="button">تفعيل</button><button class="btn btn-outline" data-co="${esc(c.id)}" data-ok="0" type="button">رفض</button>`
+            : c.status === "approved" ? `<button class="btn btn-outline danger-btn" data-co="${esc(c.id)}" data-ok="0" type="button">إيقاف</button>` : "—"}</td>
+        </tr>`).join("")}</tbody></table></div>` : empty("لا توجد شركات مسجلة.")}</div>
+      <div class="card"><div class="section-head"><h2>المستخدمون</h2></div>
+        <div class="inline-form"><input id="userSearch" class="search-input" placeholder="ابحث بالاسم أو البريد" maxlength="80"><button class="btn btn-outline" id="userSearchBtn" type="button">بحث</button></div>
+        <div id="userList" style="margin-top:12px"></div></div>`;
+    $$("[data-co]").forEach(b => b.onclick = async () => {
+      const { error: err } = await sb.rpc("decide_company_account", { p_company_id: b.dataset.co, p_approve: b.dataset.ok === "1" });
+      if (err) return fail(err);
+      toast(b.dataset.ok === "1" ? "تم تفعيل الشركة" : "تم تحديث حالة الشركة");
+      renderPage("admin");
+    });
+    const loadUsers = async () => {
+      const q = ($("#userSearch").value || "").trim().replace(/[,()%]/g, "");
+      let query = sb.from("profiles").select("id,full_name,email,phone,role,country,company_id").order("created_at", { ascending: false }).limit(100);
+      if (q) query = query.or(`full_name.ilike.%${q}%,email.ilike.%${q}%`);
+      const { data, error: err } = await query;
+      if (err) return fail(err);
+      $("#userList").innerHTML = (data && data.length) ? `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الدولة</th><th>الدور</th><th>تغيير الدور</th></tr></thead><tbody>${data.map(u => `<tr>
+        <td>${esc(u.full_name || "—")}</td><td>${esc(u.email || "—")}</td><td>${esc(u.phone || "—")}</td><td>${esc(COUNTRIES[u.country]?.name || "—")}</td>
+        <td>${esc(ROLE_LABEL[u.role] || u.role)}</td>
+        <td>${u.company_id && (u.role === "employee" || u.role === "supervisor") ? `<div class="row-actions"><button class="btn btn-outline" data-urole="${esc(u.id)}" data-to="supervisor" type="button">مشرف</button><button class="btn btn-outline" data-urole="${esc(u.id)}" data-to="employee" type="button">موظف</button></div>` : "—"}</td>
+      </tr>`).join("")}</tbody></table></div>` : empty("لا توجد نتائج.");
+      $$("[data-urole]").forEach(b => b.onclick = async () => {
+        const { error: e2 } = await sb.rpc("set_member_role", { p_user_id: b.dataset.urole, p_role: b.dataset.to });
+        if (e2) return fail(e2);
+        toast("تم تحديث الدور");
+        loadUsers();
+      });
+    };
+    $("#userSearchBtn").onclick = loadUsers;
+    $("#userSearch").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); loadUsers(); } });
+    await loadUsers();
+  };
+
+  // ---------- startup ----------
+  $("#year").textContent = new Date().getFullYear();
+  sb.auth.onAuthStateChange((event, session) => {
+    if (busy) return;
+    if (event === "SIGNED_OUT" || !session) {
+      user = null; profile = null; company = null;
+      setView("authView");
+      return;
+    }
+    if (event === "SIGNED_IN" && session.user && !user) {
+      user = session.user;
+      setTimeout(loadSession, 0);
+    }
+  });
+  loadSession();
+})();
+</script>
 </body>
 </html>
