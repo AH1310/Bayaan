@@ -1,7 +1,7 @@
 {
-  "name": "بيان - إدارة الشركات",
+  "name": "بيان - إدارة الشركات في السعودية ومصر",
   "short_name": "بيان",
-  "description": "منصة إدارة الشركات والموظفين",
+  "description": "منصة إدارة الشركات والموظفين والحضور والرواتب في السعودية ومصر",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,6 +10,11 @@
   "lang": "ar",
   "dir": "rtl",
   "icons": [
-    {"src":"assets/logo.webp","sizes":"512x512","type":"image/webp","purpose":"any"}
+    {
+      "src": "assets/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
   ]
 }
