@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /app.js
+Disallow: /config.js
+Sitemap: https://www.bayaan.ah13-ar.com/sitemap.xml
